@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "V_vocab_size": 8474,
+    "n_models_evaluated": 18,
+    "n_models_skipped": 0,
+    "skipped_models": [],
+    "tolerances": {
+      "M1_slope": 0.1,
+      "M1_r2": 0.05,
+      "M2_H1": 0.1,
+      "M3_H1": 0.1,
+      "M4_sttr": 0.02,
+      "M5_ks": 0.05,
+      "M6_npmi": 0.02,
+      "M7_mad": 0.05,
+      "M8_delta": 0.05
+    }
+  },
+  "T_star": {
+    "model_name": null,
+    "complexity": null,
+    "log10_complexity": null,
+    "profile_distance": null
+  },
+  "best_profile_model": {
+    "model_name": "L3_markov_char_O4",
+    "profile_distance": 1.070749,
+    "n_metrics_passed": 3
+  },
+  "models": {
+    "L0_uniform": {
+      "complexity": 1,
+      "log10_complexity": 0.0,
+      "profile_distance": 7.584798,
+      "n_metrics_passed": 2,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": false,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": true,
+        "M8": true
+      }
+    },
+    "L1_unigram": {
+      "complexity": 8474,
+      "log10_complexity": 3.928088,
+      "profile_distance": 1.778641,
+      "n_metrics_passed": 3,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": true,
+        "M3": false,
+        "M4": false,
+        "M5": true,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L2_cardan": {
+      "complexity": 200,
+      "log10_complexity": 2.30103,
+      "profile_distance": 8.032492,
+      "n_metrics_passed": 1,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": false,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L3_markov_char_O1": {
+      "complexity": 220324,
+      "log10_complexity": 5.343062,
+      "profile_distance": 2.78606,
+      "n_metrics_passed": 3,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": true,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": true,
+        "M8": true
+      }
+    },
+    "L3_markov_char_O2": {
+      "complexity": 5728424,
+      "log10_complexity": 6.758035,
+      "profile_distance": 1.401801,
+      "n_metrics_passed": 3,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": true,
+        "M2": true,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L3_markov_char_O3": {
+      "complexity": 148939024,
+      "log10_complexity": 8.173009,
+      "profile_distance": 1.14671,
+      "n_metrics_passed": 3,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": true,
+        "M2": true,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L3_markov_char_O4": {
+      "complexity": 3872414624,
+      "log10_complexity": 9.587982,
+      "profile_distance": 1.070749,
+      "n_metrics_passed": 3,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": true,
+        "M2": true,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L3_markov_char_O5": {
+      "complexity": 100682780224,
+      "log10_complexity": 11.002955,
+      "profile_distance": 1.104173,
+      "n_metrics_passed": 3,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": true,
+        "M3": false,
+        "M4": false,
+        "M5": true,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L4_markov_word_O1": {
+      "complexity": 71808676,
+      "log10_complexity": 7.856177,
+      "profile_distance": 2.225331,
+      "n_metrics_passed": 3,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": true,
+        "M3": false,
+        "M4": false,
+        "M5": true,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L4_markov_word_O2": {
+      "complexity": 608506720424,
+      "log10_complexity": 11.784265,
+      "profile_distance": 2.412031,
+      "n_metrics_passed": 3,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": true,
+        "M3": false,
+        "M4": false,
+        "M5": true,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L4_markov_word_O3": {
+      "complexity": 5156485948872976,
+      "log10_complexity": 15.712354,
+      "profile_distance": 3.588251,
+      "n_metrics_passed": 3,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": true,
+        "M2": false,
+        "M3": false,
+        "M4": false,
+        "M5": true,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L5_hmm": {
+      "complexity": 16952,
+      "log10_complexity": 4.229221,
+      "profile_distance": 8.8441,
+      "n_metrics_passed": 0,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": false,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": false,
+        "M8": false
+      }
+    },
+    "L6_lstm": {
+      "complexity": 2431488,
+      "log10_complexity": 6.385872,
+      "profile_distance": 2.562982,
+      "n_metrics_passed": 1,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": false,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L7_gpt2": {
+      "complexity": 124000000,
+      "log10_complexity": 8.093422,
+      "profile_distance": 5.726377,
+      "n_metrics_passed": 1,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": false,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L8_section_bigram": {
+      "complexity": 29574843,
+      "log10_complexity": 7.470922,
+      "profile_distance": 2.647327,
+      "n_metrics_passed": 5,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": true,
+        "M3": false,
+        "M4": true,
+        "M5": true,
+        "M6": false,
+        "M7": true,
+        "M8": true
+      }
+    },
+    "L8b_section_interp": {
+      "complexity": 29574843,
+      "log10_complexity": 7.470922,
+      "profile_distance": 1.25046,
+      "n_metrics_passed": 7,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": true,
+        "M3": true,
+        "M4": true,
+        "M5": true,
+        "M6": true,
+        "M7": true,
+        "M8": true
+      }
+    },
+    "L8c_equal_interp": {
+      "complexity": 29574843,
+      "log10_complexity": 7.470922,
+      "profile_distance": 2.198671,
+      "n_metrics_passed": 2,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": true,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": false,
+        "M8": true
+      }
+    },
+    "L8d_interp_smooth": {
+      "complexity": 29574843,
+      "log10_complexity": 7.470922,
+      "profile_distance": 1.614509,
+      "n_metrics_passed": 3,
+      "overall_pass": false,
+      "metric_passes": {
+        "M1": false,
+        "M2": true,
+        "M3": false,
+        "M4": false,
+        "M5": false,
+        "M6": false,
+        "M7": true,
+        "M8": true
+      }
+    }
+  }
+}

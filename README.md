@@ -1,0 +1,1 @@
+EVA transliteration files (IT, ZL3b, RF1b) are available for download from voynich.nu. Place them in data/raw/eva_corpus/ before running the preprocessing scripts.

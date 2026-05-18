@@ -1,0 +1,232 @@
+STT Battery Results Summary
+========================================================================
+
+Voynich IT baseline:
+  M1  Zipf slope    : -0.8667   R2=0.9021
+  M2  char H1       : 2.1619 bits
+  M3  word H1       : 4.2262 bits
+  M4  STTR          : 0.5499
+  M5  (KS test vs synthetic word lengths)
+  M6  nPMI mean     : 0.1522
+  M7  JS matrix     : mean off-diag = 0.5347
+  M8  Currier CV acc: 0.6205
+
+Acceptance criteria:
+  M1 : |slope_diff| < 0.10  AND  |R2_diff| < 0.05
+  M2 : |char_H1_diff| < 0.10
+  M3 : |word_H1_diff| < 0.10
+  M4 : |STTR_diff| < 0.02
+  M5 : KS p-value > 0.05
+  M6 : |nPMI_diff| < 0.02
+  M7 : JS matrix MAD < 0.05
+  M8 : accuracy drop (baseline - synthetic) < 0.05
+
+------------------------------------------------------------------------
+Model                             Dist   M1  M2  M3  M4  M5  M6  M7  M8  Result
+------------------------------------------------------------------------
+L0_uniform                       7.585    F   F   F   F   F   F   P   P    FAIL
+L1_unigram                       1.779    F   P   F   F   P   F   F   P    FAIL
+L2_cardan                        8.032    F   F   F   F   F   F   F   P    FAIL
+L3_markov_char_O1                2.786    F   P   F   F   F   F   P   P    FAIL
+L3_markov_char_O2                1.402    P   P   F   F   F   F   F   P    FAIL
+L3_markov_char_O3                1.147    P   P   F   F   F   F   F   P    FAIL
+L3_markov_char_O4                1.071    P   P   F   F   F   F   F   P    FAIL
+L3_markov_char_O5                1.104    F   P   F   F   P   F   F   P    FAIL
+L4_markov_word_O1                2.225    F   P   F   F   P   F   F   P    FAIL
+L4_markov_word_O2                2.412    F   P   F   F   P   F   F   P    FAIL
+L4_markov_word_O3                3.588    P   F   F   F   P   F   F   P    FAIL
+L5_hmm                           8.844    F   F   F   F   F   F   F   F    FAIL
+L6_lstm                          2.563    F   F   F   F   F   F   F   P    FAIL
+L7_gpt2                          5.726    F   F   F   F   F   F   F   P    FAIL
+L8_section_bigram                2.647    F   P   F   P   P   F   P   P    FAIL
+L8b_section_interp               1.250    F   P   P   P   P   P   P   P    FAIL
+L8c_equal_interp                 2.199    F   P   F   F   F   F   F   P    FAIL
+L8d_interp_smooth                1.615    F   P   F   F   F   F   P   P    FAIL
+------------------------------------------------------------------------
+
+Per-model metric detail (mean +/- std across 30 runs):
+========================================================================
+
+L0_uniform  [FAIL]  profile_dist=7.5848
+  M1  slope -0.4294 +/- 0.0030  R2 0.6476 +/- 0.0033  [F]
+  M2  char_H1 2.6123 +/- 0.0026  [F]
+  M3  word_H1 2.2793 +/- 0.0021  [F]
+  M4  STTR 0.9433 +/- 0.0011  [F]
+  M5  KS_stat 0.3058 +/- 0.0029  p=0.0000 +/- 0.0000  [F]
+  M6  nPMI 0.0000 +/- 0.0000  [F]
+  M7  JS_MAD 0.0447 +/- 0.0010  [P]
+  M8  delta_acc +0.0269 +/- 0.0008  [P]
+
+L1_unigram  [FAIL]  profile_dist=1.7786
+  M1  slope -0.9870 +/- 0.0030  R2 0.9757 +/- 0.0002  [F]
+  M2  char_H1 2.1612 +/- 0.0048  [P]
+  M3  word_H1 4.5618 +/- 0.0132  [F]
+  M4  STTR 0.5976 +/- 0.0024  [F]
+  M5  KS_stat 0.0031 +/- 0.0011  p=0.9444 +/- 0.1110  [P]
+  M6  nPMI 0.0588 +/- 0.0036  [F]
+  M7  JS_MAD 0.1154 +/- 0.0013  [F]
+  M8  delta_acc +0.0272 +/- 0.0013  [P]
+
+L2_cardan  [FAIL]  profile_dist=8.0325
+  M1  slope -0.2929 +/- 0.0026  R2 0.4748 +/- 0.0047  [F]
+  M2  char_H1 2.9074 +/- 0.0025  [F]
+  M3  word_H1 2.0739 +/- 0.0190  [F]
+  M4  STTR 0.8267 +/- 0.0024  [F]
+  M5  KS_stat 0.2122 +/- 0.0026  p=0.0000 +/- 0.0000  [F]
+  M6  nPMI 0.0000 +/- 0.0000  [F]
+  M7  JS_MAD 0.1393 +/- 0.0014  [F]
+  M8  delta_acc +0.0275 +/- 0.0035  [P]
+
+L3_markov_char_O1  [FAIL]  profile_dist=2.7861
+  M1  slope -0.5629 +/- 0.0026  R2 0.7528 +/- 0.0030  [F]
+  M2  char_H1 2.1268 +/- 0.0033  [P]
+  M3  word_H1 3.8143 +/- 0.0152  [F]
+  M4  STTR 0.6346 +/- 0.0022  [F]
+  M5  KS_stat 0.1557 +/- 0.0026  p=0.0000 +/- 0.0000  [F]
+  M6  nPMI 0.0310 +/- 0.0019  [F]
+  M7  JS_MAD 0.0312 +/- 0.0010  [P]
+  M8  delta_acc +0.0275 +/- 0.0020  [P]
+
+L3_markov_char_O2  [FAIL]  profile_dist=1.4018
+  M1  slope -0.7738 +/- 0.0041  R2 0.8561 +/- 0.0029  [P]
+  M2  char_H1 2.1605 +/- 0.0036  [P]
+  M3  word_H1 4.3352 +/- 0.0144  [F]
+  M4  STTR 0.5874 +/- 0.0025  [F]
+  M5  KS_stat 0.0811 +/- 0.0025  p=0.0000 +/- 0.0000  [F]
+  M6  nPMI 0.0670 +/- 0.0031  [F]
+  M7  JS_MAD 0.0684 +/- 0.0015  [F]
+  M8  delta_acc +0.0269 +/- 0.0008  [P]
+
+L3_markov_char_O3  [FAIL]  profile_dist=1.1467
+  M1  slope -0.8417 +/- 0.0039  R2 0.8915 +/- 0.0024  [P]
+  M2  char_H1 2.1608 +/- 0.0034  [P]
+  M3  word_H1 4.3713 +/- 0.0118  [F]
+  M4  STTR 0.5931 +/- 0.0022  [F]
+  M5  KS_stat 0.0384 +/- 0.0031  p=0.0000 +/- 0.0000  [F]
+  M6  nPMI 0.0860 +/- 0.0031  [F]
+  M7  JS_MAD 0.0816 +/- 0.0015  [F]
+  M8  delta_acc +0.0265 +/- 0.0020  [P]
+
+L3_markov_char_O4  [FAIL]  profile_dist=1.0707
+  M1  slope -0.9039 +/- 0.0038  R2 0.9284 +/- 0.0023  [P]
+  M2  char_H1 2.1608 +/- 0.0039  [P]
+  M3  word_H1 4.3808 +/- 0.0146  [F]
+  M4  STTR 0.5978 +/- 0.0027  [F]
+  M5  KS_stat 0.0156 +/- 0.0026  p=0.0045 +/- 0.0128  [F]
+  M6  nPMI 0.1104 +/- 0.0039  [F]
+  M7  JS_MAD 0.0926 +/- 0.0016  [F]
+  M8  delta_acc +0.0268 +/- 0.0016  [P]
+
+L3_markov_char_O5  [FAIL]  profile_dist=1.1042
+  M1  slope -0.9551 +/- 0.0037  R2 0.9587 +/- 0.0014  [F]
+  M2  char_H1 2.1606 +/- 0.0032  [P]
+  M3  word_H1 4.3905 +/- 0.0121  [F]
+  M4  STTR 0.5986 +/- 0.0024  [F]
+  M5  KS_stat 0.0056 +/- 0.0015  p=0.6117 +/- 0.2776  [P]
+  M6  nPMI 0.1299 +/- 0.0040  [F]
+  M7  JS_MAD 0.1032 +/- 0.0017  [F]
+  M8  delta_acc +0.0269 +/- 0.0014  [P]
+
+L4_markov_word_O1  [FAIL]  profile_dist=2.2253
+  M1  slope -0.9860 +/- 0.0032  R2 0.9756 +/- 0.0002  [F]
+  M2  char_H1 2.1600 +/- 0.0045  [P]
+  M3  word_H1 3.6998 +/- 0.0138  [F]
+  M4  STTR 0.5962 +/- 0.0024  [F]
+  M5  KS_stat 0.0033 +/- 0.0011  p=0.9419 +/- 0.1096  [P]
+  M6  nPMI 0.2890 +/- 0.0128  [F]
+  M7  JS_MAD 0.1150 +/- 0.0017  [F]
+  M8  delta_acc +0.0278 +/- 0.0032  [P]
+
+L4_markov_word_O2  [FAIL]  profile_dist=2.4120
+  M1  slope -0.9576 +/- 0.0440  R2 0.9722 +/- 0.0055  [F]
+  M2  char_H1 2.1889 +/- 0.0423  [P]
+  M3  word_H1 3.6072 +/- 0.1330  [F]
+  M4  STTR 0.6081 +/- 0.0252  [F]
+  M5  KS_stat 0.0171 +/- 0.0186  p=0.4854 +/- 0.4248  [P]
+  M6  nPMI 0.2905 +/- 0.0367  [F]
+  M7  JS_MAD 0.1000 +/- 0.0184  [F]
+  M8  delta_acc +0.0384 +/- 0.0280  [P]
+
+L4_markov_word_O3  [FAIL]  profile_dist=3.5883
+  M1  slope -0.8090 +/- 0.1896  R2 0.9056 +/- 0.0802  [P]
+  M2  char_H1 2.3136 +/- 0.1780  [F]
+  M3  word_H1 3.1983 +/- 0.5538  [F]
+  M4  STTR 0.6709 +/- 0.1385  [F]
+  M5  KS_stat 0.1000 +/- 0.0997  p=0.2079 +/- 0.3252  [P]
+  M6  nPMI 0.3214 +/- 0.0885  [F]
+  M7  JS_MAD 0.0890 +/- 0.0206  [F]
+  M8  delta_acc -0.0779 +/- 0.1608  [P]
+
+L5_hmm  [FAIL]  profile_dist=8.8441
+  M1  slope -0.4149 +/- 0.0016  R2 0.6822 +/- 0.0028  [F]
+  M2  char_H1 3.6518 +/- 0.0023  [F]
+  M3  word_H1 1.5696 +/- 0.0099  [F]
+  M4  STTR 0.8568 +/- 0.0016  [F]
+  M5  KS_stat 0.1749 +/- 0.0017  p=0.0000 +/- 0.0000  [F]
+  M6  nPMI 0.2442 +/- 0.0244  [F]
+  M7  JS_MAD 0.2238 +/- 0.0007  [F]
+  M8  delta_acc +0.0649 +/- 0.0196  [F]
+
+L6_lstm  [FAIL]  profile_dist=2.5630
+  M1  slope -1.1129 +/- 0.0088  R2 0.9626 +/- 0.0024  [F]
+  M2  char_H1 1.9098 +/- 0.0128  [F]
+  M3  word_H1 4.6503 +/- 0.0220  [F]
+  M4  STTR 0.4478 +/- 0.0061  [F]
+  M5  KS_stat 0.0432 +/- 0.0022  p=0.0000 +/- 0.0000  [F]
+  M6  nPMI 0.1992 +/- 0.0113  [F]
+  M7  JS_MAD 0.1861 +/- 0.0041  [F]
+  M8  delta_acc +0.0296 +/- 0.0087  [P]
+
+L7_gpt2  [FAIL]  profile_dist=5.7264
+  M1  slope -0.4267 +/- 0.0032  R2 0.6664 +/- 0.0041  [F]
+  M2  char_H1 2.9436 +/- 0.0090  [F]
+  M3  word_H1 2.8377 +/- 0.0201  [F]
+  M4  STTR 0.7397 +/- 0.0027  [F]
+  M5  KS_stat 0.2438 +/- 0.0025  p=0.0000 +/- 0.0000  [F]
+  M6  nPMI 0.0719 +/- 0.0052  [F]
+  M7  JS_MAD 0.0889 +/- 0.0019  [F]
+  M8  delta_acc +0.0282 +/- 0.0049  [P]
+
+L8_section_bigram  [FAIL]  profile_dist=2.6473
+  M1  slope -0.9868 +/- 0.0036  R2 0.9758 +/- 0.0004  [F]
+  M2  char_H1 2.1642 +/- 0.0038  [P]
+  M3  word_H1 3.6637 +/- 0.0144  [F]
+  M4  STTR 0.5377 +/- 0.0025  [P]
+  M5  KS_stat 0.0038 +/- 0.0016  p=0.8542 +/- 0.2171  [P]
+  M6  nPMI 0.3062 +/- 0.0143  [F]
+  M7  JS_MAD 0.0304 +/- 0.0012  [P]
+  M8  delta_acc -0.3254 +/- 0.0104  [P]
+
+L8b_section_interp  [FAIL]  profile_dist=1.2505
+  M1  slope -0.9865 +/- 0.0031  R2 0.9757 +/- 0.0003  [F]
+  M2  char_H1 2.1634 +/- 0.0042  [P]
+  M3  word_H1 4.2880 +/- 0.0128  [P]
+  M4  STTR 0.5379 +/- 0.0018  [P]
+  M5  KS_stat 0.0038 +/- 0.0015  p=0.8740 +/- 0.2061  [P]
+  M6  nPMI 0.1451 +/- 0.0048  [P]
+  M7  JS_MAD 0.0299 +/- 0.0014  [P]
+  M8  delta_acc -0.3162 +/- 0.0124  [P]
+
+L8c_equal_interp  [FAIL]  profile_dist=2.1987
+  M1  slope -0.9691 +/- 0.0027  R2 0.9730 +/- 0.0005  [F]
+  M2  char_H1 2.2372 +/- 0.0041  [P]
+  M3  word_H1 4.0109 +/- 0.0107  [F]
+  M4  STTR 0.5750 +/- 0.0019  [F]
+  M5  KS_stat 0.0184 +/- 0.0022  p=0.0001 +/- 0.0002  [F]
+  M6  nPMI 0.2296 +/- 0.0135  [F]
+  M7  JS_MAD 0.0772 +/- 0.0016  [F]
+  M8  delta_acc -0.3700 +/- 0.0048  [P]
+
+L8d_interp_smooth  [FAIL]  profile_dist=1.6145
+  M1  slope -0.9667 +/- 0.0033  R2 0.9744 +/- 0.0003  [F]
+  M2  char_H1 2.2056 +/- 0.0045  [P]
+  M3  word_H1 4.0732 +/- 0.0131  [F]
+  M4  STTR 0.5740 +/- 0.0024  [F]
+  M5  KS_stat 0.0215 +/- 0.0024  p=0.0000 +/- 0.0000  [F]
+  M6  nPMI 0.1767 +/- 0.0093  [F]
+  M7  JS_MAD 0.0364 +/- 0.0015  [P]
+  M8  delta_acc -0.3263 +/- 0.0140  [P]
+
+========================================================================
+No model passed all 8 criteria in the tested range.
+Best model (lowest profile_dist): L3_markov_char_O4  (3/8 passed,  dist=1.0707)
